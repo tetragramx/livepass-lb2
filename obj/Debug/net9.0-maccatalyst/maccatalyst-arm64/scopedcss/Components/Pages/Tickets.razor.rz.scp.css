@@ -1,0 +1,28 @@
+.search-container[b-bsvi60qsd1] {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(20px);
+}
+
+.search-container .bi[b-bsvi60qsd1] {
+    color: #8E9AB8;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.search-container input[b-bsvi60qsd1] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.search-container input[b-bsvi60qsd1]::placeholder {
+    color: #8E9AB8;
+}

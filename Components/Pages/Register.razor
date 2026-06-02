@@ -1,0 +1,24 @@
+@inject HttpClient Http
+
+@page "/register"
+
+<button @onclick="OnRegisterAsync">
+    Register
+</button>
+
+@code {
+
+    private async Task OnRegisterAsync()
+    {
+        var user = new
+        {
+            username = "sam",
+            email = "test@test.com",
+            passwordHash = "password123"
+        };
+
+        await Http.PostAsJsonAsync(
+            "api/auth/register",
+            user);
+    }
+}

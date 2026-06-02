@@ -1,0 +1,49 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/scopedcss/bundle/LivePass.styles.css",
+      "PackagePath": "staticwebassets/LivePass.styles.css"
+    },
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/css/app.css",
+      "PackagePath": "staticwebassets/css/app.css"
+    },
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/css/bootstrap/bootstrap.min.css",
+      "PackagePath": "staticwebassets/css/bootstrap/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/css/bootstrap/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/css/bootstrap/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/fonts/Roboto-Medium.ttf",
+      "PackagePath": "staticwebassets/fonts/Roboto-Medium.ttf"
+    },
+    {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/staticwebassets/msbuild.LivePass.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/staticwebassets/msbuild.LivePass.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/staticwebassets/msbuild.build.LivePass.props",
+      "PackagePath": "build\\LivePass.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/staticwebassets/msbuild.buildMultiTargeting.LivePass.props",
+      "PackagePath": "buildMultiTargeting\\LivePass.props"
+    },
+    {
+      "Id": "obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/staticwebassets/msbuild.buildTransitive.LivePass.props",
+      "PackagePath": "buildTransitive\\LivePass.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-ios/iossimulator-arm64/Entitlements.xcent /Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/bin/Debug/net9.0-ios/iossimulator-arm64/LivePass.app

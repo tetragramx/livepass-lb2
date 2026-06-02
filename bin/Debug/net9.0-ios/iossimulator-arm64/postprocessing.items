@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <_PostProcessingItem Include="LivePass.app/LivePass">
+      <IsAppExtension>false</IsAppExtension>
+      <BCSymbolMapName>LivePass.bcsymbolmap</BCSymbolMapName>
+      <NoDSymUtil>true</NoDSymUtil>
+      <dSYMSourcePathExists>false</dSYMSourcePathExists>
+      <NoSymbolStrip>true</NoSymbolStrip>
+      <dSYMInfoPlistRelativePath>LivePass.app.dSYM\Contents\Info.plist</dSYMInfoPlistRelativePath>
+      <SymbolFile>/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-ios/iossimulator-arm64/mtouch-symbols.list</SymbolFile>
+      <DSymName>LivePass.app.dSYM</DSymName>
+      <SourceProjectPath>/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass</SourceProjectPath>
+      <IsXPCService></IsXPCService>
+    </_PostProcessingItem>
+  </ItemGroup>
+</Project>
