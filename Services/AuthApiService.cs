@@ -23,4 +23,10 @@ public class AuthApiService
         var data = await res.Content.ReadFromJsonAsync<AuthResponseDto>();
         return data?.Token;
     }
+
+    public async Task<bool> Register(RegisterRequestDto dto)
+    {
+        var res = await _http.PostAsJsonAsync("api/auth/register", dto);
+        return res.IsSuccessStatusCode;
+    }
 }

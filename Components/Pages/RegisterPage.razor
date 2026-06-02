@@ -1,0 +1,43 @@
+@page "/register"
+@inject AuthApiService AuthService
+
+<div class="register-page">
+    <h1>LIVEPASS</h1>
+
+    <p class="lead">Melde dich an, um Zugang zu exklusiven Events zu erhalten!</p>
+
+    <input placeholder="Vorname..." @bind="_firstName" /> <input placeholder="Nachname..." @bind="_lastName" />
+    <input placeholder="Emailadresse eingeben..." @bind="_email" />
+    <input placeholder="Benutzername eingeben..." @bind="_username" />
+    <input type="password" placeholder="Passwort eingeben..." @bind="_password" />
+
+    <button @onclick="OnRegister">Jetzt registrieren</button>
+
+    <p>Bereits ein Konto?</p>
+</div>
+
+@code {
+    private string _firstName = string.Empty;
+    private string _lastName = string.Empty;
+    private string _email = string.Empty;
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+
+    private async Task OnRegister()
+    {
+        var dto = new RegisterRequestDto
+        {
+            FirstName = _firstName,
+            LastName = _lastName,
+            Email = _email,
+            Username = _username,
+            Password = _password
+        };
+
+        var ok = await AuthService.Register(dto);
+        if (ok)
+        {
+            Console.WriteLine("Registered");
+        }
+    }
+}

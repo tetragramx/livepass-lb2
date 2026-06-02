@@ -1,0 +1,30 @@
+@page "/login"
+@inject AuthApiService AuthService
+
+<div class="login-page">
+    <h1>LIVEPASS</h1>
+
+    <p class="lead">Schön, dich wieder zu sehen!</p>
+
+    <input placeholder="Benutzername eingeben..." @bind="_username" />
+    <input type="password" placeholder="Passwort eingeben..." @bind="_password" />
+
+    <button @onclick="OnLogin">Jetzt einloggen</button>
+
+    <p>Noch kein Konto?</p>
+</div>
+
+@code {
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+
+    private async Task OnLogin()
+    {
+        var token = await AuthService.Login(_username, _password);
+        if (token != null)
+        {
+            // store token or navigate
+            Console.WriteLine("Logged in. Token: " + token);
+        }
+    }
+}
