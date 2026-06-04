@@ -1,5 +1,7 @@
 @page "/login"
 @inject AuthApiService AuthService
+@inject NavigationManager NavManager
+@using Microsoft.Maui.Storage
 
 <div class="login-page">
     <h1>LIVEPASS</h1>
@@ -23,8 +25,16 @@
         var token = await AuthService.Login(_username, _password);
         if (token != null)
         {
-            // store token or navigate
-            Console.WriteLine("Logged in. Token: " + token);
+            try
+            {
+                Preferences.Default.Set("auth_token", token);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Could not save token: {ex.Message}");
+            }
+
+            NavManager.NavigateTo("/");
         }
     }
 }

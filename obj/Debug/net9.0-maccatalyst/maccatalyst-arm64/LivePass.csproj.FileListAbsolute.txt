@@ -347,3 +347,4 @@
 /Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/compressed/bvn38lhrse-rxsy0hlbh6.gz
 /Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/compressed/publish/ovj8xec2e1-rxsy0hlbh6.br
 /Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/compressed/publish/bvn38lhrse-rxsy0hlbh6.br
+/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/obj/Debug/net9.0-maccatalyst/maccatalyst-arm64/LivePass.sourcelink.json
