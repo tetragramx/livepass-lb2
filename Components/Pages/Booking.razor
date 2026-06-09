@@ -1,0 +1,103 @@
+@page "/book"
+@using Microsoft.AspNetCore.Components.Routing
+@inject NavigationManager NavManager
+@using Microsoft.AspNetCore.Components.Forms
+@using LivePass.Models
+
+<h1>Buchen</h1>
+
+<EditForm Model="_model" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-grid">
+        <div>
+            <label>Vollständiger Name</label>
+            <InputText @bind-Value="_model.FullName" />
+        </div>
+
+        <div>
+            <label>Email</label>
+            <InputText @bind-Value="_model.Email" />
+        </div>
+
+        <div>
+            <label>Event Typ</label>
+            <InputSelect @bind-Value="_model.EventType">
+                <option value="Konzert">Konzert</option>
+                <option value="Konferenz">Konferenz</option>
+                <option value="Workshop">Workshop</option>
+            </InputSelect>
+        </div>
+
+        <div>
+            <label>Datum</label>
+            <InputDate @bind-Value="_model.Date" />
+        </div>
+
+        <div>
+            <label>Tickets (Anzahl)</label>
+            <InputNumber @bind-Value="_model.Tickets" />
+        </div>
+
+        <div>
+            <label>Ticket Kategorie</label>
+            <div>
+                <input type='radio' name='ticketcat' id='cat-standard' checked='@(_model.TicketCategory == "Standard")' @onchange='() => _model.TicketCategory = "Standard"' /> <label for='cat-standard'>Standard</label>
+            </div>
+            <div>
+                <input type='radio' name='ticketcat' id='cat-vip' checked='@(_model.TicketCategory == "VIP")' @onchange='() => _model.TicketCategory = "VIP"' /> <label for='cat-vip'>VIP</label>
+            </div>
+            <div>
+                <input type='radio' name='ticketcat' id='cat-student' checked='@(_model.TicketCategory == "Student")' @onchange='() => _model.TicketCategory = "Student"' /> <label for='cat-student'>Student</label>
+            </div>
+        </div>
+
+        <div>
+            <label>Newsletter abonnieren</label>
+            <InputCheckbox @bind-Value="_model.WantsNewsletter" />
+        </div>
+    </div>
+
+    <div style="margin-top:1rem;">
+        <button type="submit" class="button-primary">Buchen</button>
+    </div>
+</EditForm>
+
+@code {
+    private Models.BookingModel _model = new Models.BookingModel { Date = DateTime.Today, TicketCategory = "Standard" };
+
+    [Parameter] [SupplyParameterFromQuery] public int? eventId { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (eventId.HasValue)
+        {
+            // simple mapping
+            if (eventId == 1) { _model.EventType = "Openair Eastside"; _model.Date = DateTime.Parse("2026-07-21"); }
+            if (eventId == 2) { _model.EventType = "2000er Hits Party"; _model.Date = DateTime.Parse("2026-08-01"); }
+            if (eventId == 3) { _model.EventType = "Blazor Workshop"; _model.Date = DateTime.Parse("2026-07-30"); }
+        }
+    }
+
+    private void HandleValidSubmit()
+    {
+        // create mock booking and store
+        var booking = new LivePass.Models.BookingModel
+        {
+            FullName = _model.FullName,
+            Email = _model.Email,
+            EventType = _model.EventType,
+            Date = _model.Date,
+            Tickets = _model.Tickets,
+            TicketCategory = _model.TicketCategory,
+            WantsNewsletter = _model.WantsNewsletter
+        };
+
+        // store into a simple in-memory list (BookingsService)
+        LivePass.Services.BookingsService.Add(booking);
+
+        LivePass.Services.BookingState.Current = booking;
+        NavManager.NavigateTo("/summary");
+    }
+}

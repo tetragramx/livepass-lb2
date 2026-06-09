@@ -1,0 +1,45 @@
+@page "/tickets-list"
+
+<h1>Tickets (Beispiel)</h1>
+
+@if (tickets == null)
+{
+    <p>Lade Tickets...</p>
+}
+else
+{
+    <ul class="ticket-list">
+        @foreach (var t in tickets)
+        {
+            <li>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <h3 style="margin:0;">@t.Title</h3>
+                        <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;">@t.Date.ToShortDateString() - @t.Location</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-weight:800;color:var(--accent);">@t.Price CHF</div>
+                        <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);">Seats available</div>
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private TicketModel[]? tickets;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(200);
+        tickets = new[]
+        {
+            new TicketModel { Title = "Live Concert", Date = DateTime.Today.AddDays(7), Location = "Zürich", Price = 59 },
+            new TicketModel { Title = "Tech Conference", Date = DateTime.Today.AddDays(21), Location = "Bern", Price = 199 },
+            new TicketModel { Title = "Workshop: Blazor", Date = DateTime.Today.AddDays(14), Location = "Basel", Price = 39 }
+        };
+    }
+
+    class TicketModel { public string Title { get; set; } = ""; public DateTime Date { get; set; } = DateTime.Today; public string Location { get; set; } = ""; public int Price { get; set; } }
+}

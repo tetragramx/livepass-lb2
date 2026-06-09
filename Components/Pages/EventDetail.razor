@@ -1,0 +1,50 @@
+@page "/event/{Id:int}"
+@using System.Linq
+@inject NavigationManager NavManager
+
+<h1>@eventItem?.Title</h1>
+
+@if (eventItem == null)
+{
+    <p>Veranstaltung nicht gefunden.</p>
+}
+else
+{
+    <div style="padding:0.5rem 0;">
+        <div style="height:220px;background:#222;border-radius:8px;margin-bottom:0.75rem;"></div>
+        <p>@eventItem.Description</p>
+
+        <div style="display:flex;gap:1rem;align-items:center;margin-top:1rem;">
+            <div style="font-weight:800;color:var(--accent);">CHF @eventItem.Price</div>
+            <div style="color:rgba(255,255,255,0.7);">@eventItem.Date.ToShortDateString()</div>
+            <div style="color:rgba(255,255,255,0.7);">@eventItem.Location</div>
+        </div>
+
+        <div style="margin-top:1.25rem;">
+            <button class="button-primary" @onclick="GoToBook">Jetzt buchen</button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private EventModel? eventItem;
+
+    protected override void OnInitialized()
+    {
+        // Quick lookup using same seed as Home
+        var all = new List<EventModel>
+        {
+            new EventModel{ Id=1, Title="Openair Eastside", Description="Entdecke das Openair Eastside in St. Gallen und profitiere von günstigen Ticketpreisen!", Date=DateTime.Parse("2026-07-21"), Location="St. Gallen", Price=89 },
+            new EventModel{ Id=2, Title="2000er Hits Party", Description="Wir laden dich auf eine Zeitreise in die 2000er...", Date=DateTime.Parse("2026-08-01"), Location="Bern", Price=89 },
+            new EventModel{ Id=3, Title="Blazor Workshop", Description="Lerne Blazor in einem kompakten Workshop.", Date=DateTime.Parse("2026-07-30"), Location="Zürich", Price=49 }
+        };
+
+        eventItem = all.FirstOrDefault(x=>x.Id==Id);
+    }
+
+    void GoToBook() => NavManager.NavigateTo($"/book?eventId={Id}");
+
+    class EventModel { public int Id {get;set;} public string Title {get;set;} = ""; public string Description {get;set;} = ""; public DateTime Date {get;set;} = DateTime.Today; public string Location {get;set;} = ""; public int Price {get;set;} }
+}

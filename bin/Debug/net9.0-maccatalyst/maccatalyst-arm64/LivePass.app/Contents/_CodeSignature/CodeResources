@@ -40,6 +40,18 @@
 		<data>
 		CGyd+hCoYDV6CoYLjdlmIQg1EfE=
 		</data>
+		<key>Resources/logo.png</key>
+		<data>
+		JAlQ2kw53O60qsVSAVLd9Q0UpN8=
+		</data>
+		<key>Resources/logo@2x.png</key>
+		<data>
+		2DOIWw2bbFQCYEugm5PNcNzC22M=
+		</data>
+		<key>Resources/logo@3x.png</key>
+		<data>
+		Ynzbod+TtURx31jZsSmOdOeONnA=
+		</data>
 		<key>Resources/wwwroot/LivePass.n2ij6d7y3o.bundle.scp.css</key>
 		<data>
 		wsasjIMPlnVe0bAcM+YAFqspFdc=
@@ -102,15 +114,15 @@
 		</data>
 		<key>Resources/wwwroot/css/app.css</key>
 		<data>
-		THe7+xdliDWuGJ5oPI/Yvhd+aSM=
+		4aIDsne19IRJKqmZAvOm9s+992w=
 		</data>
 		<key>Resources/wwwroot/css/app.css.br</key>
 		<data>
-		QI0jpNCrMBzKIRil7IDemHGdbDk=
+		To+mgjfWzN0KOmwVo9nb6b40Zmc=
 		</data>
 		<key>Resources/wwwroot/css/app.css.gz</key>
 		<data>
-		gjk1XQFEMVNx3RAVBgicRGaBlWQ=
+		nnGsfG7TWwbt+ydoOf8e249uhEg=
 		</data>
 		<key>Resources/wwwroot/css/bootstrap/bootstrap.min.css</key>
 		<data>
@@ -140,6 +152,18 @@
 		<data>
 		+BYzOYGHdWo0e8bUOq16j8NWFxs=
 		</data>
+		<key>Resources/wwwroot/images/logo.svg</key>
+		<data>
+		f4RCB7bE8/GucCuB1x89I/wXzVc=
+		</data>
+		<key>Resources/wwwroot/images/logo.svg.br</key>
+		<data>
+		+XuZL23e+BA7XW1zbrvIiyCwLUo=
+		</data>
+		<key>Resources/wwwroot/images/logo.svg.gz</key>
+		<data>
+		pX7XQqokcU8RFGhIXxN8dyCX+To=
+		</data>
 		<key>Resources/wwwroot/index.html</key>
 		<data>
 		1Et5Xjf/TkTkEKJnZOhtg+PlMaI=
@@ -159,14 +183,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			wWQ+FhCumt8or6AzMNJpxF/RovKOINMVDqlKQa0v/8k=
+			zom+BxqLM4idH4f2YhDCDvdRZlDJDDVVsZsBgKPUDQo=
 			</data>
 		</dict>
 		<key>MonoBundle/LivePass.pdb</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			SpLCftIVevCplh6BEKwi19lDOjkmwn8PUCIorzdpFCI=
+			94+JOAJJwIwPZPY324vrwsOYuJvVlBp00cJxy6JUsBs=
 			</data>
 		</dict>
 		<key>MonoBundle/Microsoft.AspNetCore.Authorization.dll</key>
@@ -1891,6 +1915,27 @@
 			oTCNed2W8gqZp7lcUqnPLwDNqny+KdHYOAjr9LClkz0=
 			</data>
 		</dict>
+		<key>Resources/logo.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iEawfM2iyQxYuE8d/PlbYTVxDi0WgoPBcGpq5kuw2u8=
+			</data>
+		</dict>
+		<key>Resources/logo@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DoQtlHKUtK+dUzc1hNncq5VEd6as566g/3z2KgFdwtw=
+			</data>
+		</dict>
+		<key>Resources/logo@3x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fwOma86xEMaHDgK/hTOsEwOffINqEi6AE9SgT/t6D5M=
+			</data>
+		</dict>
 		<key>Resources/wwwroot/LivePass.n2ij6d7y3o.bundle.scp.css</key>
 		<dict>
 			<key>hash2</key>
@@ -2000,21 +2045,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			DVc2ox+AtPTcxS6jFmivmIPgZrnx9qUh9FuVDqmAZAE=
+			Of8GRy6dAQ8GxyfQwx67cOqXftNni0ahG/iPp8hPxRs=
 			</data>
 		</dict>
 		<key>Resources/wwwroot/css/app.css.br</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pMUQnnrCs/7mqCfZgMjVhRiA23ey4Up0Nl/a4ajzmHI=
+			MHGGO6nzX4I7cVRkWGUJRY0weg47K7Cm7cJTNSetdR8=
 			</data>
 		</dict>
 		<key>Resources/wwwroot/css/app.css.gz</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			YXSjytgd1/9j+5aRL0VcFjLLsqdc2uXD5glEqfdMNl8=
+			JusI5JpVKXxFQsjHugwzXHTqqWhfwCsmJ7wbgkxKQZU=
 			</data>
 		</dict>
 		<key>Resources/wwwroot/css/bootstrap/bootstrap.min.css</key>
@@ -2064,6 +2109,27 @@
 			<key>hash2</key>
 			<data>
 			eTQ9xkGi6NSKcDpGZ7cfyNxlZcyM5H38NPxSwSqtvzg=
+			</data>
+		</dict>
+		<key>Resources/wwwroot/images/logo.svg</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			jWOepzaJdt4xgaYQQ9DgFSV/5qOAHkUMgjXutlzUAas=
+			</data>
+		</dict>
+		<key>Resources/wwwroot/images/logo.svg.br</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Y3IHr5oogE+uJeGyrRWPpE/Wh+bmd6QZ6KHjVC+ZEDw=
+			</data>
+		</dict>
+		<key>Resources/wwwroot/images/logo.svg.gz</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CnbEdMX53XXGdV2TPGmIhtxF06OybgxjjL296ocNbSs=
 			</data>
 		</dict>
 		<key>Resources/wwwroot/index.html</key>

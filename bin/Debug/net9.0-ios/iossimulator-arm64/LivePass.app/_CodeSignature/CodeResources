@@ -18,15 +18,19 @@
 		</data>
 		<key>LivePass.dll</key>
 		<data>
-		Q0KiJOLrQW9Kttdckgv3XdDbnfE=
+		So9AOQjydzrnw8JW8d7eQ1WDYRA=
 		</data>
 		<key>LivePass.pdb</key>
 		<data>
-		S62qtlYjZj3/prAGiy1ocqwFPvA=
+		5jITeKL6y8iUpI+dljPagz/Jr/w=
+		</data>
+		<key>MauiInfo.plist</key>
+		<data>
+		A/74dbGgxu/fUONI00Bycn7+qco=
 		</data>
 		<key>MauiSplash.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<data>
-		Y78DTyz7+rkuDbhphGJe+YK2rLQ=
+		YUU/oGDFz00gEYqbaLgvy37LFIU=
 		</data>
 		<key>MauiSplash.storyboardc/Info.plist</key>
 		<data>
@@ -988,6 +992,18 @@
 		<data>
 		YDwzQKD6+iVqCFI+HcpgrkG38Qw=
 		</data>
+		<key>logo.png</key>
+		<data>
+		JAlQ2kw53O60qsVSAVLd9Q0UpN8=
+		</data>
+		<key>logo@2x.png</key>
+		<data>
+		2DOIWw2bbFQCYEugm5PNcNzC22M=
+		</data>
+		<key>logo@3x.png</key>
+		<data>
+		Ynzbod+TtURx31jZsSmOdOeONnA=
+		</data>
 		<key>ms/Microsoft.Maui.Controls.resources.dll</key>
 		<data>
 		kpPeQD+vI0Ytoe4BVd+3ffZsOwQ=
@@ -1048,6 +1064,18 @@
 		<data>
 		V9uL2U0a2H/Rg28AStjUugC+RP4=
 		</data>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6.png</key>
+		<data>
+		2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+		</data>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6@2x.png</key>
+		<data>
+		2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+		</data>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6@3x.png</key>
+		<data>
+		2jmj7l5rSw0yVb/vlWAYkK/YBwk=
+		</data>
 		<key>sv/Microsoft.Maui.Controls.resources.dll</key>
 		<data>
 		AIY5nmxQOewtRmh3ft2jeFQgcJU=
@@ -1080,29 +1108,41 @@
 		<data>
 		mWrFTmjxv/RdzEnHLkITXrw5zqk=
 		</data>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css</key>
+		<data>
+		MhBcrL2jJsu33xQLF62aK7bC/wI=
+		</data>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css.br</key>
+		<data>
+		iGIgH9aIs6e7ynQzuWZujbbpZSU=
+		</data>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css.gz</key>
+		<data>
+		5/WdKwcTtYN9+c09FIkY4mTj8jM=
+		</data>
 		<key>wwwroot/LivePass.styles.css</key>
 		<data>
-		cavBpy+GGQrM72TlmzSjrFmEVU0=
+		MhBcrL2jJsu33xQLF62aK7bC/wI=
 		</data>
 		<key>wwwroot/LivePass.styles.css.br</key>
 		<data>
-		HK3TCZeLnz3dgDv9aKOJlkzmXAw=
+		iGIgH9aIs6e7ynQzuWZujbbpZSU=
 		</data>
 		<key>wwwroot/LivePass.styles.css.gz</key>
 		<data>
-		mWrFTmjxv/RdzEnHLkITXrw5zqk=
+		5/WdKwcTtYN9+c09FIkY4mTj8jM=
 		</data>
 		<key>wwwroot/css/app.css</key>
 		<data>
-		ts0ajlLq0IdufFqJI1Vv1+luuJo=
+		AUvLB8sZ6RFXGyV93O9NtE4tJBA=
 		</data>
 		<key>wwwroot/css/app.css.br</key>
 		<data>
-		Lwlz9qFyTdAw1VWoOfkk3cir114=
+		HkGv1Ou8rKms2nzBkBiRj/olsJM=
 		</data>
 		<key>wwwroot/css/app.css.gz</key>
 		<data>
-		VIH9ZYiNDrZUNbuqDbr+t3WH8hg=
+		Og0VwxRG3dA5HlLMTg6iectqf14=
 		</data>
 		<key>wwwroot/css/bootstrap/bootstrap.min.css</key>
 		<data>
@@ -1127,6 +1167,10 @@
 		<key>wwwroot/css/bootstrap/bootstrap.min.css.map.gz</key>
 		<data>
 		ycQqVUAfMwxtzR2VrJygf9px8lc=
+		</data>
+		<key>wwwroot/fonts/Roboto-Medium.ttf</key>
+		<data>
+		+BYzOYGHdWo0e8bUOq16j8NWFxs=
 		</data>
 		<key>wwwroot/index.html</key>
 		<data>
@@ -1173,21 +1217,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rLLg4CNmF/wEnffSjxY6ylOOMeKxTeWCGosPT37RQEA=
+			tEfDbXAbmeKVP2hQh/8GDasBFthQrML6kjPldRpfn3A=
 			</data>
 		</dict>
 		<key>LivePass.pdb</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			QwhKdh6DHAPk27tDOI8qLY8/4+F7EtrI4Ygat89Xc1s=
+			I6sTvu8EYVUa7yHjaAgKlOtIk70UnGJlqFmX5Ldm90I=
+			</data>
+		</dict>
+		<key>MauiInfo.plist</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			UEORARmYMQB21vcObyk2tL7rhjGOSCGHQz3UGRUssW0=
 			</data>
 		</dict>
 		<key>MauiSplash.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PD0GUDDeE5JffNIPVoucOIHmED6dLPnIxI/a9Oh8ADc=
+			ICuvrGjTb/0z8WLrzpmvbJn/mr+1rtdz5GKUcvJwimI=
 			</data>
 		</dict>
 		<key>MauiSplash.storyboardc/Info.plist</key>
@@ -2863,6 +2914,27 @@
 			KORUWQ0VvUlA5VvuE+DjH8M18vExu6FTrbPlSiAzef0=
 			</data>
 		</dict>
+		<key>logo.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			iEawfM2iyQxYuE8d/PlbYTVxDi0WgoPBcGpq5kuw2u8=
+			</data>
+		</dict>
+		<key>logo@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			DoQtlHKUtK+dUzc1hNncq5VEd6as566g/3z2KgFdwtw=
+			</data>
+		</dict>
+		<key>logo@3x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fwOma86xEMaHDgK/hTOsEwOffINqEi6AE9SgT/t6D5M=
+			</data>
+		</dict>
 		<key>ms/Microsoft.Maui.Controls.resources.dll</key>
 		<dict>
 			<key>hash2</key>
@@ -2968,6 +3040,27 @@
 			TR5wkKzih6lYQ3pqkvy+F+ZIOuoGZ1uEfeG93l0BSfE=
 			</data>
 		</dict>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+			</data>
+		</dict>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+			</data>
+		</dict>
+		<key>splash_B13B56372A915AEC9C387271A981F00774A3673F48DBCC0E96C2A6B571D286E6@3x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+			</data>
+		</dict>
 		<key>sv/Microsoft.Maui.Controls.resources.dll</key>
 		<dict>
 			<key>hash2</key>
@@ -3024,46 +3117,67 @@
 			HDHeao9CjRxl9ps6qBHqxzH0LVI+L2bdNsOsdeuHP5I=
 			</data>
 		</dict>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AUVwfBjH/y3V4ec4D/N4iCq2p7vW6tcPHk/XGoEVUAI=
+			</data>
+		</dict>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css.br</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sMXK4oMs8WaQjk6hYEAl6iFhDVlukUnZQEf/+4t2nV4=
+			</data>
+		</dict>
+		<key>wwwroot/LivePass.rxsy0hlbh6.bundle.scp.css.gz</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			QippUOSImuAuWntui7NUe4+cjtYiaJ7gPYMuI4oaSPQ=
+			</data>
+		</dict>
 		<key>wwwroot/LivePass.styles.css</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0zf9AV2Bpd6MoU1MlxWFqJnri/RZxFBig0AeVUgaHN8=
+			AUVwfBjH/y3V4ec4D/N4iCq2p7vW6tcPHk/XGoEVUAI=
 			</data>
 		</dict>
 		<key>wwwroot/LivePass.styles.css.br</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			mklcBXOZ3dpGFz1uJOORORoWaUPVSUVI/giUIrjmLs4=
+			sMXK4oMs8WaQjk6hYEAl6iFhDVlukUnZQEf/+4t2nV4=
 			</data>
 		</dict>
 		<key>wwwroot/LivePass.styles.css.gz</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HDHeao9CjRxl9ps6qBHqxzH0LVI+L2bdNsOsdeuHP5I=
+			QippUOSImuAuWntui7NUe4+cjtYiaJ7gPYMuI4oaSPQ=
 			</data>
 		</dict>
 		<key>wwwroot/css/app.css</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bhCZyC/yM2+DaFXr8z25+5MeWfXWqMJNNA4ZLAXbjjU=
+			EmiG00yTCCyvs1RttnN9mSWmjXNrMh3yWPtfLo+XxFA=
 			</data>
 		</dict>
 		<key>wwwroot/css/app.css.br</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eqlsvw/N8zKnAKc05YDjHT7YIDSUfr5wmQ20CD/lmXo=
+			3Zrjs0xvBCfJzrJoICcFzftzZJHh5hrqjJ9MMDtqFnE=
 			</data>
 		</dict>
 		<key>wwwroot/css/app.css.gz</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			23E0PDhrvNBwbEzDAumCntFauPUEKMNOIO7ejoRR3kY=
+			/zNPuIVhYxbpHOywhWlqXBjBnNQFneYFTeocdd/YQIw=
 			</data>
 		</dict>
 		<key>wwwroot/css/bootstrap/bootstrap.min.css</key>
@@ -3106,6 +3220,13 @@
 			<key>hash2</key>
 			<data>
 			3qo3UHtt1eBcfATKJXtIrY+ZdPuBA21DhCoR49jAwbE=
+			</data>
+		</dict>
+		<key>wwwroot/fonts/Roboto-Medium.ttf</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			eTQ9xkGi6NSKcDpGZ7cfyNxlZcyM5H38NPxSwSqtvzg=
 			</data>
 		</dict>
 		<key>wwwroot/index.html</key>

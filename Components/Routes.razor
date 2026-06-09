@@ -1,4 +1,6 @@
 ﻿@using LivePass.Components.Pages
+@using Microsoft.Maui.Storage
+@inject NavigationManager NavManager
 
 @if (isLoading)
 {
@@ -6,12 +8,25 @@
 }
 else
 {
-    <Router AppAssembly="@typeof(MauiProgram).Assembly">
-        <Found Context="routeData">
-            <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout.MainLayout)" />
-            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
-        </Found>
-    </Router>
+    <ErrorBoundary>
+        <ChildContent>
+            <Router AppAssembly="@typeof(MauiProgram).Assembly">
+                <Found Context="routeData">
+                    <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout.MainLayout)" />
+                    <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+                </Found>
+                <NotFound>
+                    <LayoutView Layout="@typeof(Layout.MainLayout)">
+                        <p class="m-4">Seite nicht gefunden.</p>
+                    </LayoutView>
+                </NotFound>
+            </Router>
+        </ChildContent>
+        <ErrorContent Context="err">
+            <div class="blazor-error-boundary">Fehler beim Laden der Anwendung. Bitte neu starten.</div>
+            <pre style="white-space:pre-wrap;color:#fff;">@err.ToString()</pre>
+        </ErrorContent>
+    </ErrorBoundary>
 }
 
 @code {
@@ -19,8 +34,26 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(2000);
+        try
+        {
+            await Task.Delay(1200);
+            isLoading = false;
 
-        isLoading = false;
+            // after splash, go to login if no token
+            var token = Preferences.Default.Get("auth_token", string.Empty);
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                NavManager.NavigateTo("/login", forceLoad: false);
+            }
+            else
+            {
+                NavManager.NavigateTo("/", forceLoad: false);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Routes initialization error: {ex}");
+            isLoading = false;
+        }
     }
 }

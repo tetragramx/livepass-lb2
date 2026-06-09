@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LivePass")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+d0726f4b2e65cc0ffc3f4c198ae06e8546eff1ca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+c3852d9ef65e49a69ddcd91e01958f54b32c953d")]
 [assembly: System.Reflection.AssemblyProductAttribute("LivePass")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LivePass")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

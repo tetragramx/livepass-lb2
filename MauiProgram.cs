@@ -18,33 +18,12 @@ public static class MauiProgram
 					fonts.AddFont("SF-Pro-Display-Regular.otf", "SFProDisplay");
 				});
 
-			// Register the auth handler and create HttpClient using it (avoid AddHttpClient to keep dependencies minimal)
-			//builder.Services.AddSingleton<AuthHeaderHandler>();
-			builder.Services.AddScoped(sp =>
-			{
-				//var apiUrlLocal = Environment.GetEnvironmentVariable("LIVEPASS_API_URL");
-				var apiUrlLocal = "http://localhost:5177/";
-				/*
-#if ANDROID
-				apiUrlLocal ??= "http://10.0.2.2:5000/";
-#elif IOS || MACCATALYST
-				apiUrlLocal ??= "http://localhost:5177/";
-#else
-				apiUrlLocal ??= "https://api.yourdomain.com/";
-#endif*/
+			// Backend disabled for demo: use mock AuthApiService (no HttpClient)
+			builder.Services.AddSingleton<AuthApiService>();
 
-				var handler = sp.GetRequiredService<AuthHeaderHandler>();
-				// Ensure InnerHandler is set so DelegatingHandler can forward requests
-				handler.InnerHandler = new HttpClientHandler();
+			// Register BookingState (static holder) - no DI instance necessary
+			// builder.Services.AddSingleton<Services.BookingState>();
 
-				return new HttpClient(handler)
-				{
-					BaseAddress = new Uri(apiUrlLocal)
-				};
-			});
-
-			builder.Services.AddScoped<AuthApiService>();
-			
 			builder.Services.AddMauiBlazorWebView();
 
 #if DEBUG

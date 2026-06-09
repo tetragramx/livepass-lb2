@@ -1,16 +1,12 @@
 ﻿@page "/counter"
 
-<h1>Counter</h1>
-
-<p role="status">Current count: @currentCount</p>
-
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
-
 @code {
-    private int currentCount = 0;
-
-    private void IncrementCount()
+    protected override void OnInitialized()
     {
-        currentCount++;
+        // Redirect to home - counter is not part of LivePass
+        NavigationManager.NavigateTo("/");
     }
+
+    [Inject]
+    public NavigationManager NavigationManager { get; set; } = default!;
 }

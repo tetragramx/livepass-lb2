@@ -1,12 +1,49 @@
 ﻿@page "/"
+@inject NavigationManager NavManager
 
 <div class="search-container">
     <span class="bi bi-search"></span>
 
-    <input type="text"
-            placeholder="Veranstaltungen suchen..." />
+    <input @bind="query" placeholder="Veranstaltungen suchen..." />
 </div>
 
 <div class="home-content">
-    <p>This component demonstrates showing tickets data.</p>
+    <ul class="ticket-list">
+        @foreach(var e in eventsFiltered)
+        {
+            <li @onclick="() => OpenEvent(e.Id)" style="cursor:pointer;">
+                <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                    <div style="width:96px;height:64px;background:#222;border-radius:6px;flex:0 0 96px"></div>
+                    <div style="flex:1;">
+                        <h3 style="margin:0 0 0.25rem 0">@e.Title</h3>
+                        <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;">@e.Description</div>
+                        <div style="margin-top:0.5rem;color:var(--muted);font-weight:700;">CHF @e.Price</div>
+                        <div style="color:rgba(255,255,255,0.6);font-size:0.9rem;margin-top:0.25rem;">@e.Date.ToShortDateString() - @e.Location</div>
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
 </div>
+
+@code {
+    private string query = string.Empty;
+
+    private List<EventModel> events = new List<EventModel>();
+
+    private IEnumerable<EventModel> eventsFiltered => string.IsNullOrWhiteSpace(query) ? events : events.Where(x => x.Title.Contains(query, StringComparison.OrdinalIgnoreCase) || x.Description.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+    protected override void OnInitialized()
+    {
+        events = new List<EventModel>
+        {
+            new EventModel{ Id=1, Title="Openair Eastside", Description="Entdecke das Openair Eastside in St. Gallen und profitiere von günstigen Ticketpreisen!", Date=DateTime.Parse("2026-07-21"), Location="St. Gallen", Price=89 },
+            new EventModel{ Id=2, Title="2000er Hits Party", Description="Wir laden dich auf eine Zeitreise in die 2000er...", Date=DateTime.Parse("2026-08-01"), Location="Bern", Price=89 },
+            new EventModel{ Id=3, Title="Blazor Workshop", Description="Lerne Blazor in einem kompakten Workshop.", Date=DateTime.Parse("2026-07-30"), Location="Zürich", Price=49 }
+        };
+    }
+
+    void OpenEvent(int id) => NavManager.NavigateTo($"/event/{id}");
+
+    class EventModel { public int Id {get;set;} public string Title {get;set;} = ""; public string Description {get;set;} = ""; public DateTime Date {get;set;} = DateTime.Today; public string Location {get;set;} = ""; public int Price {get;set;} }
+}

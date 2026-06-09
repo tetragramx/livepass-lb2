@@ -1,24 +1,40 @@
-@inject HttpClient Http
-
 @page "/register"
+@inject AuthApiService AuthService
+@inject NavigationManager NavManager
 
-<button @onclick="OnRegisterAsync">
-    Register
-</button>
+<div class="register-page">
+    <h1>LIVEPASS</h1>
+
+    <p class="lead">Melde dich an, um Zugang zu exklusiven Events zu erhalten!</p>
+
+    <p>Gib deine Anmeldedaten ein und erstelle eine neues LivePass-Konto.</p>
+
+    <div style="display:flex;gap:0.75rem;">
+        <input placeholder="Vorname..." style="flex:1;" @bind="_first" />
+        <input placeholder="Nachname..." style="flex:1;" @bind="_last" />
+    </div>
+
+    <input placeholder="Emailadresse eingeben..." @bind="_email" />
+    <input placeholder="Benutzername eingeben..." @bind="_username" />
+    <input type="password" placeholder="Passwort eingeben..." @bind="_password" />
+
+    <button class="button-primary" @onclick="OnRegister">Jetzt registrieren</button>
+
+    <p style="margin-top:1.25rem;font-weight:700;">Bereits ein Konto?</p>
+    <a class="button-secondary" href="/login">Jetzt einloggen</a>
+</div>
 
 @code {
+    private string _first = string.Empty;
+    private string _last = string.Empty;
+    private string _email = string.Empty;
+    private string _username = string.Empty;
+    private string _password = string.Empty;
 
-    private async Task OnRegisterAsync()
+    private async Task OnRegister()
     {
-        var user = new
-        {
-            username = "sam",
-            email = "test@test.com",
-            passwordHash = "password123"
-        };
-
-        await Http.PostAsJsonAsync(
-            "api/auth/register",
-            user);
+        var dto = new RegisterRequestDto { FirstName = _first, LastName = _last, Email = _email, Username = _username, Password = _password };
+        await AuthService.Register(dto);
+        NavManager.NavigateTo("/login");
     }
 }

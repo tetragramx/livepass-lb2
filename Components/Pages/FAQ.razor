@@ -1,0 +1,66 @@
+@page "/faq"
+
+<h1>Hilfe & FAQ</h1>
+
+<div class="faq-item">
+    <button class="faq-question" @onclick="() => Toggle(0)">Wie buche ich ein Event?</button>
+    @if (open[0])
+    {
+        <div class="faq-answer">Fülle das Buchungsformular aus und bestätige. Du gelangst anschliessend zur Zusammenfassung.</div>
+    }
+</div>
+
+<div class="faq-item">
+    <button class="faq-question" @onclick="() => Toggle(1)">Wie ändere ich meine Registrierung?</button>
+    @if (open[1])
+    {
+        <div class="faq-answer">Momentan sind Registrierungen lokal (Demo). Bei Echtbetrieb melde dich an und nutze Profilseite.</div>
+    }
+</div>
+
+<div class="faq-item">
+    <button class="faq-question" @onclick="() => Toggle(2)">Wie kann ich mein Ticket stornieren?</button>
+    @if (open[2])
+    {
+        <div class="faq-answer">Kontaktieren Sie den Support per Email im Impressum.</div>
+    }
+</div>
+
+<div class="faq-item">
+    <button class="faq-question" @onclick="() => Toggle(3)">Reset Demo Token</button>
+    @if (open[3])
+    {
+        <div class="faq-answer">
+            <p>Falls du die Demo erneut zeigen möchtest, kannst du hier den gespeicherten Token löschen.</p>
+            <button class="button-secondary" @onclick="ClearToken">Token löschen</button>
+            @if (!string.IsNullOrEmpty(status))
+            {
+                <div style="margin-top:0.5rem;color:var(--muted);">@status</div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    bool[] open = new bool[4];
+    private string status = string.Empty;
+
+    void Toggle(int i)
+    {
+        open[i] = !open[i];
+    }
+
+    void ClearToken()
+    {
+        try
+        {
+            Microsoft.Maui.Storage.Preferences.Default.Remove("auth_token");
+            status = "Demo token gelöscht.";
+        }
+        catch (Exception ex)
+        {
+            status = "Fehler beim Löschen.";
+            Console.WriteLine($"Clear token error: {ex}");
+        }
+    }
+}

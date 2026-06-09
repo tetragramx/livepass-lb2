@@ -1,17 +1,36 @@
 ﻿@inherits LayoutComponentBase
+@using Microsoft.Maui.Storage
+@inject NavigationManager NavManager
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
+<header class="app-header">
+    <div class="header-left">
+        <a href="/" class="logo"><img src="images/logo.svg" alt="LivePass" /></a>
     </div>
+    <div class="header-right">
+        <a href="/faq" class="icon-btn" title="FAQ"><span class="bi bi-question-circle"></span></a>
+        <a href="/contact" class="icon-btn" title="Kontakt"><span class="bi bi-info-circle"></span></a>
+        <button type="button" class="icon-btn" title="Abmelden" @onclick="Logout"><span class="bi bi-box-arrow-right"></span></button>
+    </div>
+</header>
 
-    <main>
-        <article class="content px-4">
-            @Body
-        </article>
+<div class="page-container">
+    <main class="content">
+        @Body
     </main>
 
-    <div>
+    <footer class="bottom-nav-container">
         <BottomNavBar />
-    </div>
+    </footer>
 </div>
+
+@code {
+    void Logout()
+    {
+        try
+        {
+            Preferences.Default.Remove("auth_token");
+        }
+        catch { }
+        NavManager.NavigateTo("/login");
+    }
+}

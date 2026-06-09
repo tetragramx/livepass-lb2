@@ -1,32 +1,30 @@
-using System.Net.Http.Json;
+using System;
+using System.Threading.Tasks;
 
 public class AuthApiService
 {
-    private readonly HttpClient _http;
-
-    public AuthApiService(HttpClient http)
+    // Offline-only mock service. No backend calls.
+    public AuthApiService()
     {
-        _http = http;
     }
 
-    public async Task<string?> Login(string email, string password)
+    public Task<string?> Login(string email, string password)
     {
-        var res = await _http.PostAsJsonAsync("api/auth/login", new
+        // Mocked users (accept short developer test credentials too)
+        if ((email == "demo" && password == "demo") ||
+            (email == "test@test.com" && password == "password") ||
+            (email == "sam" && password == "password123") ||
+            (email == "test" && password == "test"))
         {
-            email,
-            password
-        });
+            return Task.FromResult<string?>("demo-token-" + Guid.NewGuid().ToString("n").Substring(0, 8));
+        }
 
-        if (!res.IsSuccessStatusCode)
-            return null;
-
-        var data = await res.Content.ReadFromJsonAsync<AuthResponseDto>();
-        return data?.Token;
+        return Task.FromResult<string?>(null);
     }
 
-    public async Task<bool> Register(RegisterRequestDto dto)
+    public Task<bool> Register(RegisterRequestDto dto)
     {
-        var res = await _http.PostAsJsonAsync("api/auth/register", dto);
-        return res.IsSuccessStatusCode;
+        // Always succeed in demo mode
+        return Task.FromResult(true);
     }
 }

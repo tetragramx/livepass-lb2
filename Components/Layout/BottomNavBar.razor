@@ -1,27 +1,23 @@
-@inherits LayoutComponentBase
+<nav class="bottom-tabs">
 
-<div class="page-container">
+    <NavLink href="/" Match="NavLinkMatch.All" class="tab">
+        <span class="bi bi-house-fill"></span>
+        <span>Home</span>
+    </NavLink>
 
-    <main class="content">
-        @Body
-    </main>
+    <NavLink href="/favorites" class="tab">
+        <span class="bi bi-heart-fill"></span>
+        <span>Favoriten</span>
+    </NavLink>
 
-    <nav class="bottom-tabs">
+    <NavLink href="/tickets" class="tab">
+        <span class="bi bi-card-list"></span>
+        <span>Tickets</span>
+    </NavLink>
 
-        <NavLink href="/" Match="NavLinkMatch.All" class="tab">
-            <span class="bi bi-house-fill"></span>
-            <span>Home</span>
-        </NavLink>
+    <NavLink href="/faq" class="tab">
+        <span class="bi bi-question-circle"></span>
+        <span>FAQ</span>
+    </NavLink>
 
-        <NavLink href="/favorites" class="tab">
-            <span class="bi bi-person-fill"></span>
-            <span>Favorites</span>
-        </NavLink>
-
-        <NavLink href="/tickets" class="tab">
-            <span class="bi bi-ticket-perforated-fill"></span>
-            <span>Tickets</span>
-        </NavLink>
-    </nav>
-
-</div>
+</nav>

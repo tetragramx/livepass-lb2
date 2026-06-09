@@ -1,0 +1,53 @@
+@page "/summary"
+@inject NavigationManager NavManager
+
+<h1>Openair Eastside - Kaufbestätigung</h1>
+
+@code {
+    [Parameter][SupplyParameterFromQuery] public int? bookingIndex { get; set; }
+
+    private LivePass.Models.BookingModel? booking;
+
+    protected override void OnInitialized()
+    {
+        if (bookingIndex.HasValue)
+        {
+            booking = LivePass.Services.BookingsService.Get(bookingIndex.Value);
+        }
+        else
+        {
+            booking = LivePass.Services.BookingState.Current;
+        }
+    }
+}
+
+@if (booking == null)
+{
+    <p>Keine Buchung vorhanden.</p>
+}
+else
+{
+    <div>
+        <p>Lieber @booking.FullName</p>
+
+        <p>Hiermit bestätigen wir den Kauf deiner Tickets für die Veranstaltung @booking.EventType.</p>
+        <p>Wir wünschen dir viel Spass! - Dein LivePass-Team</p>
+
+        <div style="text-align:center;margin-top:1rem;">
+            <div style="width:140px;height:140px;background:#fff;border-radius:6px;display:inline-block;"> </div>
+            <div style="font-weight:800;margin-top:0.5rem;">@booking.EventType</div>
+            <div style="color:rgba(255,255,255,0.6);">@booking.Tickets gültige Tickets</div>
+        </div>
+
+        <div style="display:flex;gap:1rem;margin-top:1rem;">
+            <div style="color:rgba(255,255,255,0.8);"><span class="bi bi-calendar-event"></span> @booking.Date.ToShortDateString()</div>
+            <div style="color:rgba(255,255,255,0.8);"><span class="bi bi-geo-alt-fill"></span> @booking.TicketCategory</div>
+        </div>
+    </div>
+}
+
+<button @onclick="GoHome" class="button-secondary">Zurück zur Startseite</button>
+
+@code {
+    void GoHome() => NavManager.NavigateTo("/");
+}

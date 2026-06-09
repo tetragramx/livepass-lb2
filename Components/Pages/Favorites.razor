@@ -1,12 +1,54 @@
 @page "/favorites"
+@inject NavigationManager NavManager
+
+<h1>Favoriten</h1>
 
 <div class="search-container">
     <span class="bi bi-search"></span>
 
-    <input type="text"
-            placeholder="Gespeichertes suchen..." />
+    <input @bind="query" placeholder="Gespeichertes suchen..." />
 </div>
 
-<div class="favorites-content">
-    <p>This component demonstrates showing favorite tickets data.</p>
-</div>
+@if (!favorites.Any())
+{
+    <p>Keine Favoriten vorhanden.</p>
+}
+else
+{
+    <ul class="ticket-list">
+        @foreach(var e in favorites)
+        {
+            <li @onclick="() => OpenEvent(e.Id)" style="cursor:pointer;">
+                <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                    <div style="width:96px;height:64px;background:#222;border-radius:6px;flex:0 0 96px"></div>
+                    <div style="flex:1;">
+                        <h3 style="margin:0 0 0.25rem 0">@e.Title</h3>
+                        <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;">@e.Description</div>
+                        <div style="margin-top:0.5rem;color:var(--muted);font-weight:700;">CHF @e.Price</div>
+                    </div>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private string query = string.Empty;
+    private List<LivePass.Models.EventModel> all = new();
+    private List<LivePass.Models.EventModel> favorites => all.Where(x=>LivePass.Services.FavoritesService.IsFavorite(x.Id)).ToList();
+
+    protected override void OnInitialized()
+    {
+        all = new List<LivePass.Models.EventModel>
+        {
+            new LivePass.Models.EventModel{ Id=1, Title="Openair Eastside", Description="Entdecke das Openair Eastside in St. Gallen und profitiere von günstigen Ticketpreisen!", Date=DateTime.Parse("2026-07-21"), Location="St. Gallen", Price=89 },
+            new LivePass.Models.EventModel{ Id=2, Title="2000er Hits Party", Description="Wir laden dich auf eine Zeitreise in die 2000er...", Date=DateTime.Parse("2026-08-01"), Location="Bern", Price=89 },
+            new LivePass.Models.EventModel{ Id=3, Title="Blazor Workshop", Description="Lerne Blazor in einem kompakten Workshop.", Date=DateTime.Parse("2026-07-30"), Location="Zürich", Price=49 }
+        };
+
+        // prefill a favorite for demo
+        LivePass.Services.FavoritesService.Toggle(2);
+    }
+
+    void OpenEvent(int id) => NavManager.NavigateTo($"/event/{id}");
+}

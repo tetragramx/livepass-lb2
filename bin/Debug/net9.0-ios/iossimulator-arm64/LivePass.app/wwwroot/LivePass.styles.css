@@ -1,3 +1,57 @@
+/* /Components/Layout/BottomNavBar.razor.rz.scp.css */
+.page-container[b-z1akbba8j0] {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0A1633;
+}
+
+.content[b-z1akbba8j0] {
+    flex: 1;
+    overflow: auto;
+    padding-bottom: 90px;
+}
+
+.bottom-tabs[b-z1akbba8j0] {
+    position: fixed;
+    bottom: 0;
+
+    width: 100%;
+    height: 80px;
+
+    background: #101935;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+}
+
+.tab[b-z1akbba8j0] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #8E9AB8;
+
+    text-decoration: none;
+
+    font-size: 0.8rem;
+
+    gap: 4px;
+}
+
+.tab .bi[b-z1akbba8j0] {
+    font-size: 1.4rem;
+}
+
+.tab.active[b-z1akbba8j0] {
+    color: #4DA3FF;
+}
 /* /Components/Layout/MainLayout.razor.rz.scp.css */
 .page[b-sms718gkd9] {
     position: relative;
@@ -177,4 +231,91 @@ main[b-sms718gkd9] {
         height: calc(100vh - 3.5rem);
         overflow-y: auto;
     }
+}
+/* /Components/Pages/Favorites.razor.rz.scp.css */
+.search-container[b-ydwgjrn0uz] {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(20px);
+}
+
+.search-container .bi[b-ydwgjrn0uz] {
+    color: #8E9AB8;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.search-container input[b-ydwgjrn0uz] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.search-container input[b-ydwgjrn0uz]::placeholder {
+    color: #8E9AB8;
+}
+/* /Components/Pages/Home.razor.rz.scp.css */
+.search-container[b-yxydr2qz1d] {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(20px);
+}
+
+.search-container .bi[b-yxydr2qz1d] {
+    color: #8E9AB8;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.search-container input[b-yxydr2qz1d] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.search-container input[b-yxydr2qz1d]::placeholder {
+    color: #8E9AB8;
+}
+/* /Components/Pages/Tickets.razor.rz.scp.css */
+.search-container[b-bsvi60qsd1] {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(20px);
+}
+
+.search-container .bi[b-bsvi60qsd1] {
+    color: #8E9AB8;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.search-container input[b-bsvi60qsd1] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.search-container input[b-bsvi60qsd1]::placeholder {
+    color: #8E9AB8;
 }

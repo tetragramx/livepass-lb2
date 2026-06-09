@@ -8,33 +8,82 @@
 
     <p class="lead">Schön, dich wieder zu sehen!</p>
 
+    <p>Gib deine Anmeldedaten ein, um dich einzuloggen oder erstelle eine neues LivePass-Konto.</p>
+
     <input placeholder="Benutzername eingeben..." @bind="_username" />
     <input type="password" placeholder="Passwort eingeben..." @bind="_password" />
 
-    <button @onclick="OnLogin">Jetzt einloggen</button>
+    <button class="button-primary" @onclick="OnLogin" disabled="@_isProcessing">@(_isProcessing ? "Bitte warten..." : "Jetzt einloggen")</button>
 
-    <p>Noch kein Konto?</p>
+    @if (!string.IsNullOrEmpty(_statusMessage))
+    {
+        <div style="margin-top:0.75rem;color:var(--muted);">@_statusMessage</div>
+    }
+
+    <div style="margin-top:1rem;display:flex;gap:0.75rem;align-items:center;">
+        <a class="button-secondary" href="/register">Jetzt registrieren</a>
+        <button class="button-secondary" @onclick="ClearToken">Reset demo token</button>
+    </div>
 </div>
 
 @code {
     private string _username = string.Empty;
     private string _password = string.Empty;
+    private bool _isProcessing = false;
+    private string _statusMessage = string.Empty;
 
     private async Task OnLogin()
     {
-        var token = await AuthService.Login(_username, _password);
-        if (token != null)
-        {
-            try
-            {
-                Preferences.Default.Set("auth_token", token);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Could not save token: {ex.Message}");
-            }
+        if (_isProcessing) return;
+        _isProcessing = true;
+        _statusMessage = string.Empty;
 
-            NavManager.NavigateTo("/");
+        try
+        {
+            var token = await AuthService.Login(_username, _password);
+            if (token != null)
+            {
+                try
+                {
+                    Preferences.Default.Set("auth_token", token);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Could not save token: {ex.Message}");
+                }
+
+                // Navigate to home normally (no full reload) so the Blazor app stays active
+                NavManager.NavigateTo("/");
+                return;
+            }
+            else
+            {
+                _statusMessage = "Anmeldung fehlgeschlagen. Bitte prüfe Benutzername und Passwort.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = "Fehler beim Login.";
+            Console.WriteLine($"Login error: {ex}");
+        }
+        finally
+        {
+            _isProcessing = false;
+            StateHasChanged();
+        }
+    }
+
+    void ClearToken()
+    {
+        try
+        {
+            Preferences.Default.Remove("auth_token");
+            _statusMessage = "Demo token gelöscht. Du kannst dich jetzt erneut einloggen.";
+        }
+        catch (Exception ex)
+        {
+            _statusMessage = "Fehler beim Löschen des Tokens.";
+            Console.WriteLine($"Clear token error: {ex}");
         }
     }
 }

@@ -21,6 +21,10 @@
       "PackagePath": "staticwebassets/fonts/Roboto-Medium.ttf"
     },
     {
+      "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/images/logo.svg",
+      "PackagePath": "staticwebassets/images/logo.svg"
+    },
+    {
       "Id": "/Users/hauntedangel/Desktop/Aa Berufsfachschule/iet-322/#LivePass/LivePass/LivePass/wwwroot/index.html",
       "PackagePath": "staticwebassets/index.html"
     },
